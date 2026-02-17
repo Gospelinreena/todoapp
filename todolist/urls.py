@@ -2,5 +2,18 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('',views.index, name='index')
+    path('',  views.index, name='index'),
+    path('add',  views.addTodoItem,  name='add'),
+    path('completed/<todo_id>', views.completedTodo, name='completed'),
+    path('deletecompleted', views.deletecompleted, name='deletecompleted'),
+    path('deleteall', views.deleteAll, name='deleteall')
 ]
+
+
+'''from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('todolist.urls'))
+]'''
